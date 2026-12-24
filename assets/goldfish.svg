@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" id="swim">
+  <defs>
+    <radialGradient id="amber" cx=".34" cy=".23" r=".79">
+      <stop stop-color="#fff9ad"/>
+      <stop offset=".29" stop-color="#ffc234"/>
+      <stop offset=".62" stop-color="#ff8410"/>
+      <stop offset=".86" stop-color="#ed5208"/>
+      <stop offset="1" stop-color="#a9380c"/>
+    </radialGradient>
+    <linearGradient id="silk" x2=".3" y2="1">
+      <stop stop-color="#fff9d8" stop-opacity=".78"/>
+      <stop offset=".36" stop-color="#ffb738" stop-opacity=".93"/>
+      <stop offset=".7" stop-color="#ff6812" stop-opacity=".83"/>
+      <stop offset="1" stop-color="#ffce72" stop-opacity=".51"/>
+    </linearGradient>
+    <linearGradient id="glaze" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#fff6ce" stop-opacity=".12"/>
+    </linearGradient>
+  </defs>
+  <style>
+    @media (prefers-reduced-motion: no-preference) and (min-width: 36px) {
+      #swim:target .tail { transform-origin: 42px 32px; animation: beat .88s ease-in-out infinite alternate }
+      @keyframes beat { from { transform: rotate(-5deg) scaleX(.84) } to { transform: rotate(6deg) scaleX(1) } }
+    }
+  </style>
+  <g fill="url(#silk)" stroke="#ffdd8b" stroke-width=".85" stroke-linejoin="round">
+    <g class="tail">
+      <path d="M37 32C45 30 48 10 63 9C57 17 65 23 52 31C62 35 57 46 63 53C48 51 48 36 37 32Z"/>
+      <path d="M43 32Q55 26 59 15M43 32Q54 36 59 48" fill="none" stroke="white" opacity=".54"/>
+    </g>
+    <path d="M14 20Q24 4 39 8Q34 15 40 26ZM29 43Q35 53 45 52L39 38Z"/>
+  </g>
+  <path d="M2 33C5 17 23 11 36 22Q42 28 47 30L46 35C37 36 35 49 21 49Q7 49 2 36L5 35Z" fill="url(#amber)" stroke="#ffc474" stroke-width="1.2"/>
+  <path d="M6 29C12 16 29 14 37 26Q25 24 18 30Q10 34 6 29Z" fill="url(#glaze)"/>
+  <path d="M6 39Q18 51 33 42Q16 47 6 39Z" fill="#ffe4a1" opacity=".85"/>
+  <path d="M19 26Q25 33 18 40" fill="none" stroke="#c34709" stroke-opacity=".46"/>
+  <path d="M21 36Q26 50 38 53Q35 44 33 37Q28 33 21 36Z" fill="url(#silk)" stroke="#ffe1a6"/>
+  <circle cx="13" cy="30" r="4.1" fill="#fff3bd"/>
+  <circle cx="12.6" cy="30" r="3" fill="#45240f"/>
+  <circle cx="11.7" cy="28.9" r="1.15" fill="#fff"/>
+  <ellipse cx="22" cy="21.5" rx="5.5" ry="1.65" fill="white" opacity=".86"/>
+</svg>
