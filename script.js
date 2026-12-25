@@ -7,15 +7,15 @@ const projects = [
     heading: 'Mollecul — AI-Powered Real Estate Market Analyzer',
     context: 'UT Dallas Senior Capstone',
     dates: 'January–May 2026',
-    description: 'Our team built a property search and risk analysis platform for homebuyers. Mollecul uses machine learning to help buyers assess properties based on their characteristics, socioeconomic trends and environmental data.',
+    description: 'During my final semester at UT Dallas, my team and I developed Mollecul to help homebuyers make more informed decisions about real estate. The platform uses machine learning to estimate property values, forecast market trends and assess risks based on property, socioeconomic and environmental data.',
     overview: [
-      ['My role · Frontend Developer', 'I co-developed the interactive interface with Streamlit and React Bits and demonstrated the application during our final capstone presentation.']
+      ['My role · Frontend Developer', 'I helped design and develop the frontend using Streamlit and React Bits, making complex real estate data and machine learning predictions easier to explore through an interactive map and property search interface.']
     ],
     technologies: ['Python', 'Streamlit', 'React Bits', 'Folium', 'XGBoost', 'Pandas', 'NumPy', 'SciPy'],
     details: [
-      ['Property search', 'The interactive map covers over 100 Dallas–Fort Worth ZIP codes. Searching by address zooms the map to the property and shows nearby listings, median prices and local market statistics.'],
-      ['Valuation and forecasting', 'The first XGBoost model estimates the property’s current value. The second uses macroeconomic indicators and local market factors to forecast value six months ahead.'],
-      ['Understanding the estimate', 'Grouped feature breakdowns show buyers how different factors contribute to a property’s valuation.'],
+      ['Property search', 'Our map covers over 100 Dallas–Fort Worth ZIP codes. Enter an address and the map zooms in to show nearby listings, median prices and local market statistics.'],
+      ['Valuation and forecasting', 'We used two XGBoost models. One estimates a home’s current value. The other uses macroeconomic indicators and local market data to forecast its value six months ahead.'],
+      ['Understanding the estimate', 'We grouped the model’s inputs so buyers could see how each group influenced the estimate.'],
       ['Data sources', 'ATTOM, Yahoo Finance, NOAA and BLS']
     ],
     images: [
@@ -30,7 +30,7 @@ const projects = [
     summary: 'Raspberry Pi · Hardware',
     context: 'Sponsored by Solventum',
     dates: 'October 2024–November 2025',
-    description: 'How does sweat affect the way medical tape sticks to skin? Our SWE-MATCH team at UT Dallas built a bench-top system that simulates perspiration so researchers can test adhesives under controlled conditions.',
+    description: 'How does sweat affect the way medical tape sticks to skin? As part of SWE-MATCH at UT Dallas, my team and I worked on a project sponsored by Solventum to answer that question. We developed a benchtop system that simulates perspiration, allowing researchers to test medical adhesives under controlled conditions.',
     overview: [
       ['My role', 'I built the pump controls, wrote Python scripts to collect and visualize sensor readings, and trained models to predict how much force it takes to peel off an adhesive.'],
       ['What we found', 'The relationship between bench and clinical results varied by adhesive. Adhesive A showed the strongest correlation (r = 0.988), while Adhesive D showed a weak negative correlation (r = −0.201).']
@@ -56,16 +56,16 @@ const projects = [
     summary: 'AWS · AI',
     context: 'AWS internship capstone',
     dates: 'August 2025',
-    description: 'During my AWS internship, I built a chatbot that helps users investigate a yellow or red OpenSearch cluster. It combines live health metrics with step-by-step troubleshooting.',
+    description: 'When an OpenSearch cluster turns yellow or red, where do you start? During my AWS internship, I built a chatbot that used live cluster metrics to walk users through the next steps.',
     overview: [
-      ['My role', 'I connected the chat interface to cluster diagnostics and built separate paths for yellow and red states. For ambiguous cases, the bot could call Claude through Amazon Bedrock.'],
-      ['What it delivered', 'Users could request metrics and follow recovery steps in the same conversation. The demo is offline because the internship resources were retired.']
+      ['My role', 'I connected the chatbot to OpenSearch and CloudWatch and wrote separate troubleshooting flows for yellow and red clusters. When the checks didn’t point to a clear cause, the bot could call Claude through Amazon Bedrock.'],
+      ['The demo', 'Users could check metrics and follow recovery steps in the same chat. The live demo went offline when AWS retired the internship resources.']
     ],
     technologies: ['Amazon Lex', 'AWS Lambda', 'Amazon OpenSearch Service', 'Amazon CloudWatch', 'Amazon Bedrock', 'AWS IAM'],
     details: [
-      ['From chat to metrics', 'Lex passed requests to Lambda. Lambda queried OpenSearch for cluster health, nodes and shard allocation, and retrieved CloudWatch metrics. IAM controlled access.'],
+      ['From chat to metrics', 'I used Lex to send requests to Lambda. The function checked cluster health, nodes and shard allocation in OpenSearch and pulled metrics from CloudWatch. IAM controlled access.'],
       ['Yellow cluster', 'The bot checked storage, replica availability and node health to narrow down why replicas were unassigned.'],
-      ['Red cluster', 'The recovery path checked for dropped nodes, disk pressure and configuration problems. When those checks were inconclusive, Bedrock provided additional context.']
+      ['Red cluster', 'For red clusters, the bot looked for dropped nodes, low disk space and configuration problems.']
     ],
     images: [
       ['architecture.png', 'Chatbot architecture and AWS service connections'],
@@ -351,6 +351,7 @@ for (const panel of document.querySelectorAll('.glass-window')) {
   tab.lastElementChild.textContent = title;
   tab.addEventListener('click', () => openWindow(panel));
   tasks.append(tab);
+  tab.setAttribute('aria-controls', panel.id);
   windows.set(panel, tab);
 
   panel.addEventListener('pointerdown', () => {

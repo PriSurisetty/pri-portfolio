@@ -6,22 +6,25 @@
   <meta name="description" content="Priyankaa Surisetty — software engineer based in McKinney, Texas.">
   <meta name="theme-color" content="#146d92">
   <title>Priyankaa Surisetty | Portfolio</title>
-  <link rel="icon" type="image/svg+xml" href="assets/goldfish.svg">
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <link rel="icon" type="image/png" href="assets/goldfish.png?v=2">
+  <link rel="stylesheet" href="styles.css?v=unbadged">
+  <link rel="stylesheet" href="fishing.css">
+  <script src="script.js?v=copy2" defer></script>
+  <script src="pond-art.js?v=clownfish" defer></script>
+  <script src="fishing.js?v=clownfish" defer></script>
 </head>
 <body>
   <main class="desktop" aria-label="Priyankaa's portfolio desktop">
     <div class="atmosphere" aria-hidden="true">
       <div class="sunlight"></div>
-      <img class="swimmer" src="assets/goldfish.svg#swim" alt="" draggable="false">
+      <div class="swimmer"></div>
       <span class="bubble"></span>
       <span class="bubble"></span>
       <span class="bubble"></span>
       <span class="bubble"></span>
     </div>
     <div class="desktop-top">
-      <a class="desktop-brand" href="./" aria-label="Portfolio home"><img class="brand-fish" src="assets/goldfish.svg" width="28" height="28" alt=""><span>pri<span class="brand-dot">.</span>portfolio</span></a>
+      <a class="desktop-brand" href="./" aria-label="Portfolio home"><img class="brand-fish" src="assets/goldfish.png?v=2" width="28" height="28" alt=""><span>pri<span class="brand-dot">.</span>portfolio</span></a>
       <span class="location"><span class="location-dot"></span> McKinney, TX</span>
     </div>
     <nav class="desktop-icons" aria-label="Portfolio shortcuts">
@@ -30,6 +33,7 @@
       <button class="desktop-icon" data-action="projects"><span class="icon-art folder" aria-hidden="true"><i></i></span><span>Projects</span></button>
       <button class="desktop-icon" data-action="experience"><span class="icon-art briefcase" aria-hidden="true"><i></i></span><span>Experience</span></button>
       <button class="desktop-icon" data-action="contact"><span class="icon-art envelope" aria-hidden="true"><i></i></span><span>Contact</span></button>
+      <button class="desktop-icon" data-action="fishing"><span class="icon-art fish-shortcut" aria-hidden="true"></span><span>Go Fish!</span></button>
     </nav>
 
     <section class="home-window glass-window" id="home-window" data-title="Welcome">
@@ -40,7 +44,7 @@
           <p class="name-full">Priyankaa Surisetty</p>
         </div>
         <p class="role">Software engineer <span>·</span> Cloud &amp; AI</p>
-        <p class="intro-copy">I build software across web, cloud, and AI. I'm an Application Engineer at Vanguard and a UT Dallas computer science graduate.</p>
+        <p class="intro-copy">I’m an Application Engineer at Vanguard and a UT Dallas computer science graduate. I build web applications and work with cloud services and AI.</p>
         <div class="intro-actions">
           <button class="gloss-button primary" data-action="projects">Explore projects <span aria-hidden="true">↗</span></button>
           <a class="gloss-button secondary" href="mailto:prisurisetty@gmail.com">Get in touch <span aria-hidden="true">✉</span></a>
@@ -56,8 +60,8 @@
       <div class="window-content">
         <p class="eyebrow"><span class="green-indicator"></span> MCKINNEY, TX</p>
         <h2>Priyankaa Surisetty</h2>
-        <p class="intro-copy">Hi, I’m Priyankaa! I’m a Computer Science graduate from the University of Texas at Dallas and currently work as an Application Engineer at Vanguard. My interests span software development, cloud infrastructure, and AI/ML.</p>
-        <p class="intro-copy">I previously interned at Amazon Web Services and co-founded Cairn Agency, a web development agency. I enjoy building creative, practical solutions and exploring how technology can turn ideas into meaningful products.</p>
+        <p class="intro-copy">Hi, I’m Priyankaa! I studied computer science at the University of Texas at Dallas. These days, I work on wealth management applications at Vanguard.</p>
+        <p class="intro-copy">I’m interested in cloud infrastructure, AI and machine learning. I spent a summer troubleshooting cloud services at Amazon Web Services. I also co-founded Cairn Agency, where I worked directly with clients to build websites for their businesses.</p>
         <a class="gloss-button secondary" href="mailto:prisurisetty@gmail.com">Get in touch <span aria-hidden="true">✉</span></a>
       </div>
     </section>
@@ -75,28 +79,29 @@
         <div role="tabpanel">
           <h3>Vanguard</h3>
           <p class="role-dates">Application Engineer I | June 2026 – Present</p>
-          <p>I develop and maintain wealth management applications using TypeScript, Angular, Node.js and AWS. My work includes API integration, automated testing, cloud deployments and software security.</p>
+          <p>I develop and maintain wealth management applications using TypeScript, Angular, Node.js and AWS. I integrate APIs, write automated tests, deploy to the cloud and help keep the software secure.</p>
 
           <h3>Cairn Agency</h3>
           <p class="role-dates">Co-Founder &amp; Software Engineer | March 2026 – Present</p>
-          <p>I co-founded a web development agency that builds custom, responsive websites for businesses. I gathered client requirements and handled design, development, testing, deployment and maintenance. I also designed and deployed a 14-page production website.</p>
+          <p>I co-founded a web development agency that builds custom websites for businesses. I worked directly with clients to bring their ideas to life, handling everything from initial design and development to launch and ongoing maintenance. One of my projects was a 14-page website for a cleaning business.</p>
 
           <h3>Amazon Web Services (AWS)</h3>
           <p class="role-dates">Cloud Support Associate Intern | May 2025 – August 2025</p>
-          <p>I troubleshot issues across compute, storage, networking, security and serverless services. For my capstone, I built an AI-powered chatbot to automate OpenSearch cluster diagnostics.</p>
+          <p>I learned to troubleshoot cloud infrastructure across compute, storage, networking, security and serverless services. For my capstone, I built an AI chatbot that automates diagnostic checks for OpenSearch clusters.</p>
 
           <h3>MHTECHIN</h3>
           <p class="role-dates">Software Developer Intern | September 2024 – December 2024</p>
-          <p>I worked with senior developers to optimize database queries, troubleshoot backend issues and improve application performance. I also helped build an AI-powered support system to resolve customer questions more efficiently.</p>
+          <p>I worked with senior developers to track down backend issues and speed up the application by optimizing database queries. I also helped build an AI support tool to answer customer questions faster.</p>
         </div>
         <div role="tabpanel" hidden>
           <h3>The University of Texas at Dallas</h3>
           <p>Bachelor of Science in Computer Science | May 2026</p>
           <h3>Campus Involvement</h3>
           <ul>
-            <li>Society of Women Engineers (SWE) — SWE-MATCH Officer and competitive engineering track participant</li>
+            <li>Society of Women Engineers (SWE-MATCH) — Officer and competitive engineering track participant</li>
             <li>Institute of Electrical and Electronics Engineers (IEEE) — Web Development Lead</li>
-            <li>Comet Robotics — Member</li>
+            <li>Girls Who Code — Member</li>
+            <li>CometRobotics — Member</li>
           </ul>
           <h3>Certifications</h3>
           <ul>
@@ -183,6 +188,28 @@
       </div>
     </section>
 
+    <section class="glass-window floating" id="fishing-window" data-title="Go Fish!" hidden>
+      <button class="resize-grip" aria-label="Resize Go Fish! using arrow keys" title="Drag to resize or use arrow keys"></button>
+      <div class="fishing-content">
+        <div class="fishing-toolbar">
+          <span>Catch <b id="caught">0</b></span>
+          <span>Bait <b id="bait">5</b></span>
+          <span>Score <b id="points">0</b></span>
+          <button id="fish-pause" disabled>Pause</button>
+          <button id="fish-reset" disabled>Restart</button>
+        </div>
+        <div class="fishing-stage">
+          <canvas id="pond" width="300" height="200" tabindex="0" aria-label="Fishing pond. Move up or down, drag, or use arrow keys to set hook depth. Raise the hook to land a catch."></canvas>
+          <div class="fish-card" role="status">
+            <h2>Go Fish!</h2>
+            <p></p>
+            <button class="gloss-button primary" id="fish-start" disabled>Loading…</button>
+          </div>
+        </div>
+        <div id="fish-guide" aria-live="polite">Move or drag down to fish, then lift to reel in.</div>
+      </div>
+    </section>
+
     <template id="window-header">
       <header class="window-bar">
         <span class="window-title"><span class="tiny-orb" aria-hidden="true"></span><span></span></span>
@@ -228,6 +255,7 @@
     <div class="taskbar-right"><span class="system-label">PRI DESKTOP</span><span class="task-separator"></span><time id="clock"></time></div>
     <nav id="desktop-menu" class="desktop-menu" aria-label="Desktop menu" hidden>
       <button data-action="home">Home</button><button data-action="work">Selected work</button><button data-action="about">About me</button><button data-action="projects">Projects</button><button data-action="experience">Experience</button><button data-action="contact">Contact</button>
+      <button data-action="fishing"><img src="assets/goldfish.png?v=2" width="21" height="16" alt=""> Go Fish!</button>
     </nav>
   </footer>
 </body>

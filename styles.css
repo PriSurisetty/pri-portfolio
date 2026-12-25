@@ -794,7 +794,7 @@ button[hidden],
   background: #c4e9f3;
 }
 
-/* Desktop chrome and original shortcut badges */
+/* Desktop chrome and shortcut highlights */
 
 .window-title,
 .intro-top h1,
@@ -829,19 +829,10 @@ button[hidden],
   position: relative;
 }
 
-.desktop-icon::after {
-  content: "↗";
-  position: absolute;
-  left: calc(50% - 27px);
-  bottom: 30px;
-  width: 13px;
-  height: 13px;
-  color: #0962aa;
-  font: bold 13px/13px monospace;
-  text-shadow: 1px 1px white;
-  border: 1px solid #5189ad;
-  background: linear-gradient(140deg, white 48%, #bce2f8);
-  box-shadow: inset 1px 1px white, 1px 1px 2px #15567b77;
+/* Suppress the shortcut badge on the button, not the nested icon artwork. */
+.desktop-icons > button.desktop-icon::after {
+  content: none;
+  display: none;
 }
 
 .icon-art i {
@@ -1392,10 +1383,6 @@ button[hidden],
     gap: 4px;
   }
 
-  .desktop-icon::after {
-    bottom: 21px;
-  }
-
   .quick-panel {
     transform: none;
   }
@@ -1435,10 +1422,6 @@ button[hidden],
     width: 100%;
   }
 
-  .desktop-icon::after {
-    display: none;
-  }
-
   .desktop-icons {
     gap: 1dvh;
   }
@@ -1468,10 +1451,6 @@ button[hidden],
 @media (max-width: 850px) {
   .intro-top h1 {
     font-size: min(13vw, 62px);
-  }
-
-  .desktop-icon::after {
-    display: none;
   }
 
   .task-tab {
