@@ -1,0 +1,277 @@
+/* Phone workspace. Keep the desktop's open windows, tabs and scroll positions. */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --bar-height: calc(48px + var(--safe-bottom));
+  --edge: clamp(10px, 4vw, 19px);
+  -webkit-text-size-adjust: 100%;
+}
+
+html, body {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.desktop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
+  height: calc(100vh - var(--bar-height));
+  height: calc(100dvh - var(--bar-height));
+  min-height: 0;
+  padding: calc(var(--safe-top) + var(--edge)) calc(var(--safe-right) + var(--edge))
+    var(--edge) calc(var(--safe-left) + var(--edge));
+  align-items: stretch;
+  gap: clamp(10px, 2dvh, 20px);
+}
+
+.desktop-top {
+  position: static;
+  grid-area: 1 / 1;
+  padding: 0 6px;
+}
+
+.desktop-icons {
+  grid-area: 2 / 1;
+  min-width: 0;
+}
+
+.desktop-icon {
+  min-height: 52px;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.swimmer {
+  display: block;
+  right: var(--safe-right);
+  width: clamp(40px, 12vw, 56px);
+  bottom: 3%;
+}
+
+.bubble:nth-of-type(3) { display: block; right: 22%; }
+.bubble:nth-of-type(4) { display: block; right: 86%; }
+
+/* Size each window to its content, capped by the remaining grid track. */
+.desktop .glass-window:not(.is-active) { display: none; }
+
+.desktop .glass-window {
+  grid-area: 3 / 1;
+  position: relative;
+  inset: auto;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0;
+  max-height: 100%;
+  max-width: none;
+  align-self: start;
+  margin: 0;
+  transform: none;
+  translate: none !important;
+  padding: 4px;
+}
+
+/* The pond needs a definite playing area. Maximizing is always explicit. */
+.desktop #fishing-window,
+.desktop .glass-window.maximized { align-self: stretch; }
+.desktop .glass-window.maximized { grid-area: 1 / 1 / -1 / -1; }
+.desktop:has(.is-active.maximized) :is(.desktop-icons, .desktop-top),
+.resize-grip { display: none; }
+
+.window-bar { height: 40px; padding-inline: 7px 3px; }
+.window-controls { flex: none; }
+.window-controls button { width: 36px; height: 32px; }
+.window-content, .quick-body {
+  min-height: 0;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  scroll-padding-top: 46px;
+}
+
+.desktop .glass-window:not(.maximized) > :is(.window-content, .quick-body) {
+  flex: 0 1 auto;
+}
+.home-window .window-content { padding: clamp(14px, 2.5dvh, 23px) 18px 0; }
+.home-window .intro-top h1 { font-size: clamp(34px, 12vw, 54px); }
+.home-window .eyebrow, .home-window .intro-copy { margin-bottom: 13px; }
+.home-window .role, .name-full, .window-footer { margin-top: 12px; }
+.intro-actions { gap: 6px; }
+.intro-actions .gloss-button { flex: 1 0 auto; }
+[role="tab"] { min-height: 38px; min-width: 0; }
+.project-links a { max-width: 100%; }
+
+.taskbar {
+  padding: 3px calc(var(--safe-right) + 6px) calc(var(--safe-bottom) + 3px)
+    calc(var(--safe-left) + 6px);
+  gap: 5px;
+}
+
+.taskbar-left { flex: 1; gap: 4px; }
+.task-separator, .system-label, .task-tab .tiny-orb { display: none; }
+#tasks { scrollbar-width: none; overscroll-behavior-x: contain; }
+#tasks::-webkit-scrollbar { display: none; }
+.task-tab {
+  flex: none;
+  min-width: 82px;
+  max-width: 158px;
+  font-size: 12px;
+  padding-inline: 8px;
+  justify-content: center;
+}
+.task-tab.active { border-color: #fff; }
+.start-button { padding-inline: 7px; gap: 4px; }
+.start-button .brand-orb { width: 19px; height: 19px; }
+.desktop-menu {
+  left: calc(var(--safe-left) + 6px);
+  max-height: calc(100dvh - var(--bar-height) - var(--safe-top) - 12px);
+  overscroll-behavior: contain;
+}
+
+.fishing-toolbar button { min-height: 32px; }
+#fish-start { min-height: 36px; }
+
+@media (orientation: portrait) and (max-height: 765px) {
+  .home-window .window-content { padding: 13px 14px 0; }
+  .home-window .intro-copy { line-height: 1.5; }
+  .home-window .eyebrow, .home-window .intro-copy { margin-bottom: 10px; }
+  .home-window .role, .name-full, .window-footer { margin-block: 8px; }
+  .window-footer { padding-block: 7px 0; line-height: 1.55; }
+}
+
+@media (orientation: portrait) and (max-width: 360px) {
+  .taskbar-right { display: none; }
+  .desktop-icon { font-size: 8px; }
+  .home-window .window-content { padding-inline: 10px; }
+  .home-window .role { font-size: 15px; }
+  .home-window .intro-copy { line-height: 1.4; }
+  .home-window .intro-top h1 { font-size: 34px; }
+  .window-footer { font-size: 10px; line-height: 1.3; padding-top: 4px; }
+  .home-window .intro-copy { margin-bottom: 6px; }
+  .home-window .role, .name-full, .window-footer { margin-block: 6px; }
+  .intro-actions .gloss-button { padding-inline: 7px; gap: 4px; }
+  .window-title { font-size: 13px; }
+}
+
+@media (orientation: landscape) {
+  :root {
+    --bar-height: calc(40px + var(--safe-bottom));
+    --edge: clamp(8px, 3dvh, 14px);
+  }
+
+  .desktop {
+    grid-template-columns: 64px minmax(0, 1fr) clamp(228px, 29vw, 290px);
+    grid-template-rows: 24px minmax(0, 1fr);
+    gap: 8px clamp(12px, 2vw, 20px);
+  }
+
+  .desktop-top { grid-area: 1 / 2 / 2 / -1; font-size: 11px; }
+  .desktop-brand { font-size: 15px; gap: 6px; }
+  .brand-fish { width: 21px; height: 21px; }
+  .desktop-icons {
+    grid-area: 1 / 1 / -1 / 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-self: stretch;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+    gap: 0;
+  }
+
+  .desktop-icons .desktop-icon {
+    flex: 1 0 39px;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    min-height: 39px;
+    padding: 0;
+    gap: 2px;
+    font-size: 10px;
+  }
+
+  .desktop-icon .icon-art { flex: none; zoom: .62; }
+  .swimmer { width: 44px; bottom: 1%; }
+  .desktop .glass-window { align-self: center; }
+  .desktop .floating:not(.maximized, #fishing-window) {
+    justify-self: center;
+    width: min(100%, 620px) !important;
+  }
+  .desktop .glass-window:not(.maximized) { grid-area: 2 / 2 / -1 / -1; }
+  .glass-window .window-bar { height: 34px; padding-left: 5px; cursor: default; }
+  .window-title { font-size: 13px; gap: 3px; }
+  .window-controls button { width: 34px; height: 30px; }
+  .window-title .tiny-orb { display: none; }
+  .desktop .window-content,
+  .desktop #experience-window .window-content { padding: 10px 14px; }
+  .home-window .intro-top h1 { font-size: clamp(23px, 3.6vw, 34px); }
+  .home-window .window-content { padding: 9px 12px 0; }
+  .window-footer { padding-block: 6px; gap: 5px; margin: 5px 0 0; }
+  .intro-top br { display: none; }
+  .intro-top h1 span::before { content: " "; }
+  .home-window .eyebrow, .home-window .intro-copy { margin-bottom: 7px; }
+  .name-full, .home-window .role { margin: 5px 0; }
+  .home-window .role { font-size: 15px; }
+  .home-window .intro-copy { font-size: 14px; line-height: 1.4; }
+  .gloss-button { min-height: 36px; padding: 6px 9px; font-size: 12px; gap: 5px; }
+  .quick-body { padding: 3px; }
+  .quick-body .project-item {
+    grid-template-columns: 33px minmax(0, 1fr) 12px;
+    gap: 5px;
+    padding: 7px 4px;
+    min-height: 48px;
+  }
+  .project-symbol { zoom: .8; }
+  .task-tab, .start-button { height: 33px; }
+  .desktop-menu button { padding-block: 9px; }
+
+  /* Give the pond the entire height without taking away the shortcuts. */
+  .desktop:has(#fishing-window.is-active) .desktop-top { display: none; }
+  .desktop #fishing-window:not(.maximized) { grid-area: 1 / 2 / -1 / -1; }
+  .fishing-content { margin-top: 1px; }
+  .fishing-toolbar { padding-block: 2px; }
+  #fish-guide { padding: 3px; font-size: 11px; }
+}
+
+/* Keep the two home panels together only when both are open and fit. */
+@media (orientation: landscape) and (min-width: 660px) {
+  .desktop:has(.home-window.is-active, .quick-panel.is-active):has(.home-window:not([hidden], .maximized)):has(.quick-panel:not([hidden], .maximized)) :is(.home-window, .quick-panel) {
+    display: flex;
+    grid-area: 2 / var(--column);
+  }
+  .home-window { --column: 2; }
+  .quick-panel { --column: 3; }
+}
+
+/* Share the eyebrow row on short screens to leave room for the actions. */
+@media (orientation: landscape) and (max-height: 410px) {
+  .intro-top {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+  .intro-top h1 { grid-area: 2 / 1 / 3 / -1; }
+  .intro-top .eyebrow { font-size: 10px; letter-spacing: 1px; margin: 0; }
+  .intro-top .name-full { grid-area: 1 / 2; margin: 0; text-align: right; font-size: 12px; }
+  .home-window .role { margin-block: 4px; }
+  .window-footer { padding-block: 5px; }
+}
+
+@media (orientation: landscape) and (max-height: 360px) {
+  .desktop-icon .icon-art { zoom: .50; }
+  .desktop-icons .desktop-icon { flex-basis: 36px; min-height: 36px; }
+  .desktop { row-gap: 4px; }
+  .home-window .intro-top h1 { font-size: 23px; }
+  .home-window .intro-copy { line-height: 1.35; }
+  .home-window .intro-top { gap: 4px; margin-bottom: 3px; }
+  .home-window .intro-top .eyebrow { margin: 0; }
+  .home-window .intro-copy { margin-bottom: 4px; }
+  .home-window .window-content { padding: 6px 10px 0; }
+  .quick-body .project-item { padding-block: 4px; }
+  .quick-body .project-item small { margin-top: 2px; }
+}

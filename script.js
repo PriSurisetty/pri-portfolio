@@ -83,6 +83,7 @@ const tasks = document.querySelector('#tasks');
 const menu = document.querySelector('#desktop-menu');
 const toggle = document.querySelector('#menu-toggle');
 const windows = new Map();
+const phoneLayout = matchMedia(document.querySelector('#phone-layout').getAttribute('media'));
 let layer = 2;
 
 function addSections(container, sections = []) {
@@ -234,7 +235,10 @@ for (const project of projects) {
 
 function bringForward(panel) {
   panel.style.zIndex = ++layer;
-  for (const [item, tab] of windows) tab.classList.toggle('active', item === panel);
+  for (const [item, tab] of windows) {
+    item.classList.toggle('is-active', item === panel);
+    tab.classList.toggle('active', item === panel);
+  }
 }
 
 // Animate scale separately from the drag offset and Selected work transform.
@@ -276,7 +280,7 @@ function openWindow(panel) {
   if (entering) animateWindow(panel, 'open');
   bringForward(panel);
   panel.focus({ preventScroll: true });
-  if (panel.matches('.floating, .maximized')) {
+  if (phoneLayout.matches || panel.matches('.floating, .maximized')) {
     tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   } else if (matchMedia('(max-width: 850px)').matches) {
     panel.scrollIntoView({ block: 'start' });
@@ -300,6 +304,7 @@ function finishHiding(panel, close) {
   tab.hidden = close;
   const wasActive = tab.classList.contains('active');
   tab.classList.remove('active');
+  panel.classList.remove('is-active');
   if (close) {
     maximize(panel, false);
     panel.style.translate = '';
@@ -310,7 +315,10 @@ function finishHiding(panel, close) {
   if (!wasActive) return;
   const next = [...windows.keys()].filter(item => !item.hidden)
     .sort((a, b) => Number(b.style.zIndex) - Number(a.style.zIndex))[0];
-  if (next) bringForward(next);
+  if (next) {
+    bringForward(next);
+    if (phoneLayout.matches) windows.get(next).scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
   (next || toggle).focus({ preventScroll: true });
 }
 
@@ -376,6 +384,13 @@ for (const panel of document.querySelectorAll('.glass-window')) {
   enableDrag(panel, bar);
 }
 bringForward(document.querySelector('#home-window'));
+
+// Rotation can narrow the task strip while a game or project stays open.
+window.addEventListener('resize', () => {
+  if (phoneLayout.matches) {
+    tasks.querySelector('.active')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+});
 
 function setMenu(open) {
   menu.hidden = !open;
