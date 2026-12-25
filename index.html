@@ -8,10 +8,10 @@
   <title>Priyankaa Surisetty | Portfolio</title>
   <link rel="icon" type="image/png" href="assets/goldfish.png?v=2">
   <link rel="stylesheet" href="styles.css?v=unbadged">
-  <link rel="stylesheet" href="fishing.css">
+  <link rel="stylesheet" href="fishing.css?v=arcade">
   <script src="script.js?v=copy2" defer></script>
-  <script src="pond-art.js?v=clownfish" defer></script>
-  <script src="fishing.js?v=clownfish" defer></script>
+  <script src="pond-art.js?v=arcade" defer></script>
+  <script src="fishing.js?v=arcade" defer></script>
 </head>
 <body>
   <main class="desktop" aria-label="Priyankaa's portfolio desktop">
@@ -193,8 +193,9 @@
       <div class="fishing-content">
         <div class="fishing-toolbar">
           <span>Catch <b id="caught">0</b></span>
-          <span>Bait <b id="bait">5</b></span>
+          <span>Time <b id="time-left">20s</b><i id="time-bar" aria-hidden="true"></i></span>
           <span>Score <b id="points">0</b></span>
+          <span class="fish-best">Best <b id="best">0</b></span>
           <button id="fish-pause" disabled>Pause</button>
           <button id="fish-reset" disabled>Restart</button>
         </div>
